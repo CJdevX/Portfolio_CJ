@@ -11,17 +11,15 @@ export const Hero: React.FC = () => {
         </span>
         <h1 className="hero-title">
           I'm Chalana <span className="text-gradient">Jayod</span>
-
         </h1>
         <h3 className="text-gradient">Networking Student | Cloud & Security Enthusiast | Programming Hobbyist</h3>
         <p className="hero-subtitle">
-          Motivated ICT student currently pursuing a Btech in Computer Network and Cloud Security at the 
-          University of Vocational Technology, Sri Lanka, after successfully completing the NVQ Level 5 Diploma in 
-          Information and Communication Technology. Passionate about systems administration, network engineering, cloud security, 
-          and software development, with additional interests in IoT and AI. Proficient in Java, PHP, HTML, CSS, JavaScript, 
-          and MySQL, with practical experience in IT support and troubleshooting. A quick learner with strong analytical, 
-          problem-solving, communication, and teamwork skills, eager to apply technical knowledge and contribute to 
-          innovative IT projects.
+          Motivated ICT student pursuing a B.Tech in Computer Network & Cloud Security at the University of Vocational Technology 
+          (UoVT), Sri Lanka, following the NVQ Level 5 Diploma in Information and Communication Technology. Passionate about 
+          systems administration, network engineering, cloud security, and software development, with additional interests in 
+          IoT and AI. Proficient in Java, HTML, CSS, and MySQL, with practical experience in IT support and troubleshooting. 
+          A quick learner with strong analytical, problem-solving, communication, and teamwork skills, eager to apply technical 
+          knowledge and contribute to innovative IT projects.
         </p>
         <div className="hero-cta">
           <a href="#contact" className="glow-btn">

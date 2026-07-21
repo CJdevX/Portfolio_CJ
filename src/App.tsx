@@ -5,7 +5,6 @@ import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
-import { Toast } from './components/Toast';
 import { Modal } from './components/Modal';
 import type { ProjectDetail } from './components/Modal';
 import { GitHub, LinkedIn } from './components/icons';
@@ -16,7 +15,6 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
 
   // Handle high-performance background mouse spotlight tracking
   useEffect(() => {
@@ -71,15 +69,6 @@ function App() {
     return () => window.removeEventListener('scroll', handleScrollSpy);
   }, []);
 
-  // Display toast notice banner
-  const triggerToast = (msg: string) => {
-    setToastMessage(msg);
-    // Automatically clear toast after 3 seconds
-    setTimeout(() => {
-      setToastMessage('');
-    }, 3000);
-  };
-
   const handleOpenProject = (project: ProjectDetail) => {
     setSelectedProject(project);
     setIsModalOpen(true);
@@ -115,8 +104,8 @@ function App() {
           {/* Project Filters Grid */}
           <Projects onSelectProject={handleOpenProject} />
 
-          {/* Contact Form */}
-          <Contact triggerToast={triggerToast} />
+          {/* Direct Contact Cards */}
+          <Contact />
         </main>
       </div>
 
@@ -145,9 +134,6 @@ function App() {
           project={selectedProject} 
         />
       )}
-
-      {/* Toast popup */}
-      {toastMessage && <Toast message={toastMessage} />}
 
 
     </div>

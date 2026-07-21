@@ -5,7 +5,7 @@ const skillsData = [
   {
     title: 'Frontend & Web',
     icon: 'layout',
-    skills: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Responsive Design']
+    skills: ['HTML', 'CSS','Responsive Design']
   },
   {
     title: 'Backend & Systems',
@@ -20,7 +20,7 @@ const skillsData = [
   // {
   //   title: 'Networking & Admin',
   //   icon: 'briefcase',
-  //   skills: ['Cisco Routing & Switching', 'Linux Administration', 'Virtualization (VMware/VirtualBox)', 'ICT Support']
+  //   skills: []
   // },
   {
     title: 'IoT & Embedded',
@@ -30,7 +30,7 @@ const skillsData = [
   {
     title: 'Design & Tools',
     icon: 'palette',
-    skills: ['Git & GitHub', 'VS Code', 'Canva', 'Figma', 'UI/UX Concepts']
+    skills: ['Git & GitHub', 'VS Code', 'Antigravity']
   }
 ];
 

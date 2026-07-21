@@ -49,73 +49,62 @@
 
   /* Nebula Theme (Default Accent) */
   --accent: #a855f7;
-  --accent-rgb: 168, 85, 247;
-  --accent-gradient: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
   --accent-2: #3b82f6;
+  --accent-rgb: 168, 85, 247;
   --glow-color: rgba(168, 85, 247, 0.35);
   --spotlight-color: rgba(168, 85, 247, 0.07);
   --panel-border: rgba(168, 85, 247, 0.15);
   --panel-border-hover: rgba(168, 85, 247, 0.35);
-  --bg-gradient: radial-gradient(circle at top, rgba(168, 85, 247, 0.15), transparent 45%),
-                 radial-gradient(circle at 80% 60%, rgba(59, 130, 246, 0.12), transparent 40%),
+
+  --accent-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  --bg-gradient: radial-gradient(circle at top, var(--glow-color), transparent 45%),
+                 radial-gradient(circle at 80% 60%, var(--spotlight-color), transparent 40%),
                  linear-gradient(180deg, #070614 0%, #030209 100%);
 
-  /* Custom Property Transition */
-  transition: --accent 1.5s ease,
-              --accent-2 1.5s ease,
-              --glow-color 1.5s ease,
-              --spotlight-color 1.5s ease,
-              --panel-border 1.5s ease,
-              --panel-border-hover 1.5s ease;
+  /* Slow, Graceful 3-Second Custom Property Transition */
+  transition: --accent 3s ease-in-out,
+              --accent-2 3s ease-in-out,
+              --glow-color 3s ease-in-out,
+              --spotlight-color 3s ease-in-out,
+              --panel-border 3s ease-in-out,
+              --panel-border-hover 3s ease-in-out;
 }
 
 [data-theme="emerald"] {
   --accent: #10b981;
-  --accent-rgb: 16, 185, 129;
-  --accent-gradient: linear-gradient(135deg, #10b981 0%, #f59e0b 100%);
   --accent-2: #f59e0b;
+  --accent-rgb: 16, 185, 129;
   --glow-color: rgba(16, 185, 129, 0.35);
   --spotlight-color: rgba(16, 185, 129, 0.06);
   --panel-border: rgba(16, 185, 129, 0.15);
   --panel-border-hover: rgba(16, 185, 129, 0.35);
-  --bg-gradient: radial-gradient(circle at top, rgba(16, 185, 129, 0.15), transparent 45%),
-                 radial-gradient(circle at 80% 60%, rgba(245, 158, 11, 0.1), transparent 40%),
-                 linear-gradient(180deg, #070614 0%, #030209 100%);
 }
 
 [data-theme="liquid"] {
   --accent: #00f5ff;
-  --accent-rgb: 0, 245, 255;
-  --accent-gradient: linear-gradient(135deg, #00f5ff 0%, #008be3 100%);
   --accent-2: #008be3;
+  --accent-rgb: 0, 245, 255;
   --glow-color: rgba(0, 245, 255, 0.35);
   --spotlight-color: rgba(0, 245, 255, 0.06);
   --panel-border: rgba(0, 245, 255, 0.15);
   --panel-border-hover: rgba(0, 245, 255, 0.35);
-  --bg-gradient: radial-gradient(circle at top, rgba(0, 245, 255, 0.15), transparent 45%),
-                 radial-gradient(circle at 80% 60%, rgba(0, 139, 227, 0.1), transparent 40%),
-                 linear-gradient(180deg, #070614 0%, #030209 100%);
 }
 
 [data-theme="coral"] {
   --accent: #ff5722;
-  --accent-rgb: 255, 87, 34;
-  --accent-gradient: linear-gradient(135deg, #ff5722 0%, #ff8a65 100%);
   --accent-2: #ff8a65;
+  --accent-rgb: 255, 87, 34;
   --glow-color: rgba(255, 87, 34, 0.35);
   --spotlight-color: rgba(255, 87, 34, 0.06);
   --panel-border: rgba(255, 87, 34, 0.15);
   --panel-border-hover: rgba(255, 87, 34, 0.35);
-  --bg-gradient: radial-gradient(circle at top, rgba(255, 87, 34, 0.15), transparent 45%),
-                 radial-gradient(circle at 80% 60%, rgba(255, 110, 64, 0.1), transparent 40%),
-                 linear-gradient(180deg, #070614 0%, #030209 100%);
 }
 
 /* Smooth Global Theme Transition */
 body, .glass, h1, h2, h3, h4, h5, h6, a, span, p, svg, path, circle, polyline, rect, line,
 .skill-icon-badge, .skill-badge, .cv-icon-badge, .cv-timeline-dot, 
 .cv-badge, .cv-company, .divider, .glow-btn, .avatar-glow, .ambient-orb {
-  transition: color 1.5s ease, background-color 1.5s ease, border-color 1.5s ease, box-shadow 1.5s ease, fill 1.5s ease, stroke 1.5s ease;
+  transition: color 3s ease-in-out, background-color 3s ease-in-out, border-color 3s ease-in-out, box-shadow 3s ease-in-out, fill 3s ease-in-out, stroke 3s ease-in-out;
 }
 
 * {
