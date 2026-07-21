@@ -10,11 +10,18 @@ export const Hero: React.FC = () => {
           UoVT Network & Cloud Security Student
         </span>
         <h1 className="hero-title">
-          Securing <span className="text-gradient">Networks</span> & Building Custom IoT Solutions
+          I'm Chalana <span className="text-gradient">Jayod</span>
+
         </h1>
+        <h3 className="text-gradient">Networking Student | Cloud & Security Enthusiast | Programming Hobbyist</h3>
         <p className="hero-subtitle">
-          Hi, I’m Chalana Jayod (CJ). A student at the University of Vocational Technology, Sri Lanka. 
-          I specialize in systems administration, network engineering, cloud security, and hobbyist programming (IoT & AI).
+          Motivated ICT student currently pursuing a Btech in Computer Network and Cloud Security at the 
+          University of Vocational Technology, Sri Lanka, after successfully completing the NVQ Level 5 Diploma in 
+          Information and Communication Technology. Passionate about systems administration, network engineering, cloud security, 
+          and software development, with additional interests in IoT and AI. Proficient in Java, PHP, HTML, CSS, JavaScript, 
+          and MySQL, with practical experience in IT support and troubleshooting. A quick learner with strong analytical, 
+          problem-solving, communication, and teamwork skills, eager to apply technical knowledge and contribute to 
+          innovative IT projects.
         </p>
         <div className="hero-cta">
           <a href="#contact" className="glow-btn">
@@ -31,14 +38,14 @@ export const Hero: React.FC = () => {
       <div className="hero-graphic-wrap">
         <div className="hero-profile-container">
           <div className="glow-ring-backdrop"></div>
-          
+
           <div className="chevron-deco left">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="11 17 6 12 11 7"></polyline>
               <polyline points="18 17 13 12 18 7"></polyline>
             </svg>
           </div>
-          
+
           <div className="chevron-deco right">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="13 17 18 12 13 7"></polyline>

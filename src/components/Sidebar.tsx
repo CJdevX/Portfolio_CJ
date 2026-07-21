@@ -21,11 +21,11 @@ export const Sidebar: React.FC = () => {
             <span className="meta-value">Colombo, Sri Lanka</span>
           </div>
         </div>
-        <a href="mailto:hello@cjdev.com" className="meta-row link">
+        <a href="mailto:chalanajayod@gmail.com" className="meta-row link">
           <Mail size={16} className="meta-icon" />
           <div className="meta-text">
             <span className="meta-label">Email</span>
-            <span className="meta-value">hello@cjdev.com</span>
+            <span className="meta-value">chalanajayod@gmail.com</span>
           </div>
         </a>
       </div>

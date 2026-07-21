@@ -13,11 +13,6 @@ export const Header: React.FC<HeaderProps> = ({
     <>
       <header className="glass header-nav">
         <div className="header-container">
-          <a href="#home" className="logo">
-            <span className="logo-badge">CJ</span>
-            <span className="logo-text">Creative Dev</span>
-          </a>
-
           {/* Desktop Nav */}
           <nav className="desktop-menu">
             <a href="#home" className={activeSection === 'home' ? 'active' : ''}>Home</a>
