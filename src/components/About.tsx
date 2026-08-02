@@ -1,17 +1,31 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, CheckCircle } from './icons';
 
 export const About: React.FC = () => {
   return (
     <section id="about" className="panel-container">
-      {/* About Me Profile Section */}
-      <div className="section-title-wrap">
+      {/* About Me Title */}
+      <motion.div
+        className="section-title-wrap"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
         <span className="subtitle">Curriculum Vitae</span>
         <h2>About Me</h2>
         <div className="divider" />
-      </div>
+      </motion.div>
 
-      <div className="about-profile-grid glass">
+      {/* About Profile Content Card */}
+      <motion.div
+        className="about-profile-grid glass"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
         <div className="about-profile-content">
           <h3>Secure Infrastructures & Custom Programming</h3>
           <p className="pane-lead">
@@ -19,28 +33,45 @@ export const About: React.FC = () => {
           </p>
 
           <div className="meta-info-grid">
-            <div className="meta-card">
+            <motion.div
+              className="meta-card"
+              whileHover={{ y: -4, borderColor: 'var(--panel-border-hover)' }}
+            >
               <span className="label">PROJECTS</span>
               <span className="val stat-number">20+</span>
               <span className="desc">Git repositories & tools</span>
-            </div>
-            <div className="meta-card">
+            </motion.div>
+
+            <motion.div
+              className="meta-card"
+              whileHover={{ y: -4, borderColor: 'var(--panel-border-hover)' }}
+            >
               <span className="label">SYSTEM LABS</span>
               <span className="val stat-number">99.9%</span>
               <span className="desc">Server uptime & cloud labs</span>
-            </div>
-            <div className="meta-card">
+            </motion.div>
+
+            <motion.div
+              className="meta-card"
+              whileHover={{ y: -4, borderColor: 'var(--panel-border-hover)' }}
+            >
               <span className="label">IOT AUTOMATION</span>
               <span className="val stat-number">5+</span>
               <span className="desc">ESP32 & network systems</span>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Experience Section */}
+      {/* Experience Timeline Section */}
       <div className="cv-section">
-        <div className="cv-section-header">
+        <motion.div
+          className="cv-section-header"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="cv-icon-badge">
             <Briefcase size={22} />
           </div>
@@ -48,13 +79,19 @@ export const About: React.FC = () => {
             <h3>Experience</h3>
             <p className="cv-section-subtitle">Professional journey and career highlights</p>
           </div>
-        </div>
+        </motion.div>
 
         <div className="cv-timeline">
           <div className="cv-timeline-line" />
 
           {/* Job 1 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -82,10 +119,16 @@ export const About: React.FC = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </motion.div>
 
           {/* Job 2 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -113,13 +156,19 @@ export const About: React.FC = () => {
                 </li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Education Section */}
+      {/* Education Timeline Section */}
       <div className="cv-section">
-        <div className="cv-section-header">
+        <motion.div
+          className="cv-section-header"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="cv-icon-badge">
             <GraduationCap size={22} />
           </div>
@@ -127,13 +176,19 @@ export const About: React.FC = () => {
             <h3>Education</h3>
             <p className="cv-section-subtitle">Academic background and qualifications</p>
           </div>
-        </div>
+        </motion.div>
 
         <div className="cv-timeline">
           <div className="cv-timeline-line" />
 
           {/* Ed 1 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -148,10 +203,16 @@ export const About: React.FC = () => {
                 Currently pursuing undergraduate studies focusing on advanced networking infrastructure, system virtualization, and cloud-based security systems.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Ed 2 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -166,10 +227,16 @@ export const About: React.FC = () => {
                 Technical diploma covering database systems, networking concepts, systems troubleshooting, and web technologies.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Ed 3 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -184,10 +251,16 @@ export const About: React.FC = () => {
                 Completed secondary school education with physical science and technical course tracks.
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Ed 4 */}
-          <div className="cv-timeline-item">
+          <motion.div
+            className="cv-timeline-item"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <div className="cv-timeline-dot" />
             <div className="cv-timeline-card glass">
               <div className="cv-card-top-row">
@@ -202,13 +275,19 @@ export const About: React.FC = () => {
                 Completed basic secondary education subjects.
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Certifications Section */}
       <div className="cv-section">
-        <div className="cv-section-header">
+        <motion.div
+          className="cv-section-header"
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="cv-icon-badge">
             <CheckCircle size={22} />
           </div>
@@ -216,7 +295,7 @@ export const About: React.FC = () => {
             <h3>Certifications</h3>
             <p className="cv-section-subtitle">Professional credentials and training courses</p>
           </div>
-        </div>
+        </motion.div>
 
         <div className="certifications-grid">
           {[
@@ -232,7 +311,15 @@ export const About: React.FC = () => {
             { name: 'Networking Basics', issuer: 'Cisco', date: 'Feb 2024' },
             { name: 'Operating Systems Basics', issuer: 'Cisco', date: 'Feb 2024' }
           ].map((cert, index) => (
-            <div key={index} className="cert-card glass">
+            <motion.div
+              key={index}
+              className="cert-card glass"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: (index % 4) * 0.08 }}
+              whileHover={{ y: -3, borderColor: 'var(--panel-border-hover)' }}
+            >
               <div className="cert-card-icon">
                 <CheckCircle size={18} />
               </div>
@@ -240,7 +327,7 @@ export const About: React.FC = () => {
                 <h4>{cert.name}</h4>
                 <p>{cert.issuer} • {cert.date}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

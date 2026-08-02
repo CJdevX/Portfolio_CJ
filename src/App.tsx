@@ -6,6 +6,8 @@ import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Modal } from './components/Modal';
+import { BackgroundParticles } from './components/BackgroundParticles';
+import { CustomCursor } from './components/CustomCursor';
 import type { ProjectDetail } from './components/Modal';
 import { GitHub, LinkedIn } from './components/icons';
 import './App.css';
@@ -15,6 +17,19 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Scroll Progress Bar Tracker
+  useEffect(() => {
+    const handleScrollProgress = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        setScrollProgress((window.scrollY / totalHeight) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScrollProgress);
+    return () => window.removeEventListener('scroll', handleScrollProgress);
+  }, []);
 
   // Handle high-performance background mouse spotlight tracking
   useEffect(() => {
@@ -32,15 +47,31 @@ function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // Automatically cycle themes once every 15 seconds (15,000ms)
+  // Dynamic Browser Tab Title Motion
+  useEffect(() => {
+    const titles = [
+      'Chalana Jayod | Network & Cloud Security',
+      'Chalana Jayod | UoVT B.Tech Student',
+      'Chalana Jayod | Cybersecurity Enthusiast',
+      'Chalana Jayod | Portfolio'
+    ];
+    let count = 0;
+    const interval = setInterval(() => {
+      count = (count + 1) % titles.length;
+      document.title = titles[count];
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Automatically cycle themes once every 15 seconds
   useEffect(() => {
     const themes = ['coral', 'emerald', 'liquid', 'nebula'];
     const interval = setInterval(() => {
       setTheme((currentTheme) => {
         const currentIndex = themes.indexOf(currentTheme);
         const nextIndex = (currentIndex + 1) % themes.length;
-        const nextTheme = themes[nextIndex];
-        return nextTheme;
+        return themes[nextIndex];
       });
     }, 15000);
 
@@ -51,7 +82,7 @@ function App() {
   useEffect(() => {
     const handleScrollSpy = () => {
       const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 250;
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
@@ -76,35 +107,41 @@ function App() {
 
   return (
     <div className="app-shell">
-      {/* Background spotlights */}
+      {/* High-Tech Custom Cyber Cursor */}
+      <CustomCursor />
+
+      {/* Top Motion Scroll Progress Indicator Bar */}
+      <div 
+        className="scroll-progress-bar" 
+        style={{ width: `${scrollProgress}%` }}
+      />
+
+      {/* Interactive Background Canvas Particles & Ambient Orbs */}
+      <BackgroundParticles />
       <div className="spotlight-layer" />
       <div className="ambient-orb orb-1" />
       <div className="ambient-orb orb-2" />
       <div className="ambient-orb orb-3" />
 
-
       {/* Navigation Header */}
       <Header activeSection={activeSection} />
 
       <div className="portfolio-two-column-layout">
-        {/* Sticky Left Sidebar Profile Column */}
-    
-
-        {/* Scrollable Right Content Pane */}
+        {/* Main Content Pane */}
         <main className="content-pane">
-          {/* Hero Area */}
+          {/* Hero Section */}
           <Hero />
 
-          {/* About CV Tabs */}
+          {/* About Me & CV Section */}
           <About />
 
-          {/* Tech Stack Skills */}
+          {/* Tech Stack Skills Section */}
           <Skills />
 
-          {/* Project Filters Grid */}
+          {/* Projects Showcase Section */}
           <Projects onSelectProject={handleOpenProject} />
 
-          {/* Direct Contact Cards */}
+          {/* Direct Contact Section */}
           <Contact />
         </main>
       </div>
@@ -113,7 +150,7 @@ function App() {
       <footer className="footer-wrap">
         <div className="footer-content">
           <p className="copyright">
-            © {new Date().getFullYear()} CJ. Built with premium custom components.
+            © {new Date().getFullYear()} CJ. Built with premium custom components & motion framework.
           </p>
           <div className="footer-social-links">
             <a href="https://github.com/CJdevX" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -127,15 +164,11 @@ function App() {
       </footer>
 
       {/* Project Detail Modal Overlay */}
-      {isModalOpen && selectedProject && (
-        <Modal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
-          project={selectedProject} 
-        />
-      )}
-
-
+      <Modal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        project={selectedProject} 
+      />
     </div>
   );
 }

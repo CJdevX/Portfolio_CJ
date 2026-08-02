@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ExternalLink } from './icons';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Terminal, Cpu, Gamepad2, Code2 } from './icons';
 import type { ProjectDetail } from './Modal';
 
 // Project Database
@@ -90,6 +91,97 @@ const projectsData: ProjectDetail[] = [
   }
 ];
 
+interface ProjectCardProps {
+  project: ProjectDetail;
+  onSelectProject: (project: ProjectDetail) => void;
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelectProject }) => {
+  const [rotateX, setRotateX] = useState(0);
+  const [rotateY, setRotateY] = useState(0);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    setRotateX(-y * 0.04);
+    setRotateY(x * 0.04);
+  };
+
+  const handleMouseLeave = () => {
+    setRotateX(0);
+    setRotateY(0);
+  };
+
+  const renderCategoryIcon = (cat: string) => {
+    switch (cat) {
+      case 'Python & AI': return <Terminal size={14} />;
+      case 'IoT & Systems': return <Cpu size={14} />;
+      case 'Game Dev': return <Gamepad2 size={14} />;
+      case 'Software Dev': return <Code2 size={14} />;
+      default: return <Terminal size={14} />;
+    }
+  };
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.4 }}
+      className="perspective-card-wrap"
+    >
+      <div
+        className="project-card glass tilt-card-inner"
+        onClick={() => onSelectProject(project)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+        }}
+      >
+        {/* Top Product Preview Banner */}
+        <div className="project-media-placeholder" style={{ background: project.gradient }}>
+          <span className="project-badge">
+            {renderCategoryIcon(project.category)}
+            <span style={{ marginLeft: '5px' }}>{project.category}</span>
+          </span>
+          <div className="project-browser-frame">
+            <span className="circle red"></span>
+            <span className="circle yellow"></span>
+            <span className="circle green"></span>
+          </div>
+          <div className="project-preview-mock">
+            <h4>{project.title}</h4>
+            <p>{project.tech.join(' · ')}</p>
+          </div>
+        </div>
+
+        {/* Project Card Info Body */}
+        <div className="project-copy">
+          <h3>{project.title}</h3>
+          <p className="project-summary">{project.description}</p>
+          
+          <div className="project-tech-badges">
+            {project.tech.slice(0, 3).map((t, idx) => (
+              <span key={idx} className="tech-badge">{t}</span>
+            ))}
+            {project.tech.length > 3 && (
+              <span className="tech-badge-more">+{project.tech.length - 3}</span>
+            )}
+          </div>
+
+          <button className="project-card-link">
+            Explore Details
+            <ExternalLink size={16} style={{ marginLeft: '6px' }} />
+          </button>
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
 interface ProjectsProps {
   onSelectProject: (project: ProjectDetail) => void;
 }
@@ -97,72 +189,61 @@ interface ProjectsProps {
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const [projectFilter, setProjectFilter] = useState('All');
 
-  // Filter projects list
+  const categories = ['All', 'Python & AI', 'IoT & Systems', 'Game Dev', 'Software Dev'];
+
   const filteredProjects = projectFilter === 'All' 
     ? projectsData 
     : projectsData.filter(p => p.category === projectFilter);
 
   return (
     <section id="projects" className="panel-container">
-      <div className="section-title-wrap">
+      <motion.div
+        className="section-title-wrap"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
         <span className="subtitle">Hobbyist Work</span>
         <h2>My Projects</h2>
         <div className="divider" />
-      </div>
+      </motion.div>
 
-      {/* Category Filter Tabs */}
+      {/* Category Filter Bar with Animated Active Pill */}
       <div className="projects-filter-bar">
-        {['All', 'Python & AI', 'IoT & Systems', 'Game Dev', 'Software Dev'].map((cat) => (
-          <button
-            key={cat}
-            className={`filter-tab glass ${projectFilter === cat ? 'active' : ''}`}
-            onClick={() => setProjectFilter(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+        {categories.map((cat) => {
+          const isActive = projectFilter === cat;
+          return (
+            <button
+              key={cat}
+              className={`filter-tab glass ${isActive ? 'active' : ''}`}
+              onClick={() => setProjectFilter(cat)}
+            >
+              <span style={{ position: 'relative', zIndex: 2 }}>{cat}</span>
+              {isActive && (
+                <motion.div
+                  layoutId="activeFilterTab"
+                  className="filter-tab-active-bg"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Projects Grid */}
-      <div className="projects-grid">
-        {filteredProjects.map((project) => (
-          <article 
-            key={project.title} 
-            className="project-card glass"
-            onClick={() => onSelectProject(project)}
-          >
-            <div className="project-media-placeholder" style={{ background: project.gradient }}>
-              <span className="project-badge">{project.category}</span>
-              <div className="project-browser-frame">
-                <span className="circle red"></span>
-                <span className="circle yellow"></span>
-                <span className="circle green"></span>
-              </div>
-              <div className="project-preview-mock">
-                <h4>{project.title}</h4>
-                <p>{project.tech.join(' · ')}</p>
-              </div>
-            </div>
-
-            <div className="project-copy">
-              <h3>{project.title}</h3>
-              <p className="project-summary">{project.description}</p>
-              <div className="project-tech-badges">
-                {project.tech.slice(0, 3).map((t, idx) => (
-                  <span key={idx} className="tech-badge">{t}</span>
-                ))}
-                {project.tech.length > 3 && (
-                  <span className="tech-badge-more">+{project.tech.length - 3}</span>
-                )}
-              </div>
-              <button className="project-card-link">
-                Explore Details
-                <ExternalLink size={16} style={{ marginLeft: '6px' }} />
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+      {/* Projects Grid with Smooth AnimatePresence */}
+      <motion.div className="projects-grid" layout>
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              onSelectProject={onSelectProject}
+            />
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 };

@@ -1,56 +1,85 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface HeaderProps {
   activeSection: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ 
-  activeSection
-}) => {
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const Header: React.FC<HeaderProps> = ({ activeSection }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <>
-      <header className="glass header-nav">
-        <div className="header-container">
-          {/* Desktop Nav */}
-          <nav className="desktop-menu">
-            <a href="#home" className={activeSection === 'home' ? 'active' : ''}>Home</a>
-            <a href="#about" className={activeSection === 'about' ? 'active' : ''}>About</a>
-            <a href="#skills" className={activeSection === 'skills' ? 'active' : ''}>Skills</a>
-            <a href="#projects" className={activeSection === 'projects' ? 'active' : ''}>Projects</a>
-            <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
-          </nav>
+    <header className="header-nav glass">
+      <div className="header-container">
+        <nav className="desktop-menu">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`nav-link ${isActive ? 'active' : ''}`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeTabPill"
+                    className="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
 
-          <div className="header-actions">
-
-
-            {/* Mobile Hamburger toggle */}
-            <button 
-              className={`mobile-menu-toggle glass ${mobileMenuOpen ? 'open' : ''}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </div>
+        <div className="header-actions">
+          <button
+            className={`mobile-menu-toggle glass ${mobileMenuOpen ? 'open' : ''}`}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
-      </header>
+      </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer glass" onClick={() => setMobileMenuOpen(false)}>
-          <nav onClick={(e) => e.stopPropagation()}>
-            <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
-            <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
-            <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
-            <a href="#projects" onClick={() => setMobileMenuOpen(false)}>Projects</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
-          </nav>
-        </div>
-      )}
-    </>
+      {/* Mobile Animated Drawer Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="mobile-drawer glass"
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <nav onClick={(e) => e.stopPropagation()}>
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? 'active' : ''}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
