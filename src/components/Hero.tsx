@@ -141,7 +141,6 @@ export const Hero: React.FC = () => {
               </div>
               <div className="popout-image-container">
                 <img src="./avatar.png" alt="Chalana Jayod" className="popout-avatar-img" />
-                <div className="avatar-scan-line"></div>
               </div>
             </div>
           </div>
